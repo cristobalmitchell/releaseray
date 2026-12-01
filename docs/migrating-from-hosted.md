@@ -1,17 +1,15 @@
 # Migrating from the hosted ReleaseRay App
 
-The hosted ReleaseRay GitHub App is closing in favor of this Action. It no longer generates or publishes notes; its dashboard stays read-only for exports until December 24, 2026, and hosted data is deleted on January 23, 2027. The Action does what the App's release-notes pipeline did, in your own workflow and with your own model key, and keeps nothing outside your repository.
+The hosted ReleaseRay GitHub App shut down on December 1, 2026, and its data has been deleted. This Action replaces it: it does what the App's release-notes pipeline did, in your own workflow and with your own model key, and keeps nothing outside your repository.
 
 ## Steps
 
-1. **Export your personas.** On the hosted dashboard, open Settings → Personas and download the YAML. Commit it as `.releaseray/personas.yml`, or anywhere in the repository.
-2. **Convert them.** Add the [tools workflow](../examples/workflows/releaseray-tools.yml) and run it with `mode: migrate-personas`. It writes the converted config to the workspace (never over an existing file), shows it in the job summary, and uploads it as an artifact. Copy it to `.releaseray/config.yml` and commit it.
-3. **Check the result.** Run the tools workflow with `mode: validate-config`, then `mode: preview` on a recent tag.
-4. **Check what the App already published.** Open the GitHub Release for each tag the App handled. A range the App marked as failed may still have published, and a scheduled range may never have. Adopt only what is really there.
-5. **Adopt the App's releases.** Run the tools workflow with `mode: adopt` and `all_tags` on (or one tag in `to`). See [Adopt and backfill](#adopt-and-backfill).
-6. **Backfill CHANGELOG.md (optional).** If you turn on `outputs.changelog`, run the tools workflow with `mode: sync-changelog`, `all_tags` and `push` on.
-7. **Add the release-notes workflow** from the [quickstart](../README.md#quickstart), and the `OPENAI_API_KEY` secret (or `ANTHROPIC_API_KEY` with `llm.provider: anthropic`), or the AWS credentials for Bedrock.
-8. **Uninstall the App** once the workflow has published a release.
+1. **Convert your personas, if you exported them.** The dashboard is gone, so this applies only to persona YAML downloaded before the App closed. Commit it as `.releaseray/personas.yml`, add the [tools workflow](../examples/workflows/releaseray-tools.yml) and run it with `mode: migrate-personas`. It writes the converted config to the workspace (never over an existing file), shows it in the job summary, and uploads it as an artifact. Copy it to `.releaseray/config.yml` and commit it. Without an export, start from the [starter config](../README.md#starter-config).
+2. **Check the result.** Run the tools workflow with `mode: validate-config`, then `mode: preview` on a recent tag.
+3. **Check what the App already published.** The releases and CHANGELOG entries the App wrote are still in your repository. Open the GitHub Release for each tag the App handled. A range the App marked as failed may still have published, and a scheduled range may never have. Adopt only what is really there.
+4. **Adopt the App's releases.** Run the tools workflow with `mode: adopt` and `all_tags` on (or one tag in `to`). See [Adopt and backfill](#adopt-and-backfill).
+5. **Backfill CHANGELOG.md (optional).** If you turn on `outputs.changelog`, run the tools workflow with `mode: sync-changelog`, `all_tags` and `push` on.
+6. **Add the release-notes workflow** from the [quickstart](../README.md#quickstart), and the `OPENAI_API_KEY` secret (or `ANTHROPIC_API_KEY` with `llm.provider: anthropic`), or the AWS credentials for Bedrock.
 
 ## Adopt and backfill
 
