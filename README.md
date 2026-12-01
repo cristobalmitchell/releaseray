@@ -307,7 +307,7 @@ Branches are `{type}/{issue}-{description}`, commits follow [Conventional Commit
 
 ## Coming from the hosted ReleaseRay App
 
-The hosted App is closing in favor of this Action. It no longer generates or publishes notes; its dashboard stays read-only for exports until December 24, 2026, and hosted data is deleted on January 23, 2027. [docs/migrating-from-hosted.md](docs/migrating-from-hosted.md) maps every hosted setting to a config key. `mode: migrate-personas` converts the persona YAML downloaded from the hosted dashboard; `mode: adopt` takes over releases and CHANGELOG entries the App already published, so nothing is written twice, and `mode: sync-changelog` backfills `CHANGELOG.md` from the releases.
+The hosted App shut down on December 1, 2026, and its data has been deleted. [docs/migrating-from-hosted.md](docs/migrating-from-hosted.md) maps every hosted setting to a config key. `mode: migrate-personas` converts persona YAML exported from the hosted dashboard before it closed; `mode: adopt` takes over releases and CHANGELOG entries the App already published, so nothing is written twice, and `mode: sync-changelog` backfills `CHANGELOG.md` from the releases.
 
 ## License
 
